@@ -99,3 +99,10 @@ article{transition:translate .2s}article:hover{translate:0 -4px}
 .grid-bg{--bg:url(../img/planos-rollos.webp);--veil:linear-gradient(180deg,#0b0a08,rgba(11,10,8,.2) 30%,rgba(11,10,8,.2) 70%,#0b0a08)}
 #planes{--bg:url(../img/plano-negro.webp);--veil:rgba(8,7,5,.45)}
 dialog.wide{width:min(960px,calc(100% - 12px));padding:14px}dialog.wide #result iframe{height:74dvh}
+/* CTA final con foto, sin mármol ni cuadrícula */
+.band.gold.cta-planos,.band.gold.cta-mesa{--veil:rgba(8,7,5,.45);background:#0b0a08 url(../img/plano-negro.webp) center/cover no-repeat}
+.band.gold.cta-mesa{background-image:url(../img/sala-juntas.webp);background-position:center 75%}
+.cta-planos .in,.cta-mesa .in{padding-top:120px;padding-bottom:120px}
+.band.gold.cta-planos h2,.band.gold.cta-mesa h2{color:#fff;text-shadow:0 2px 18px #000}
+.band.gold.cta-planos .btn,.band.gold.cta-mesa .btn{background:linear-gradient(135deg,var(--gold-hi),var(--gold) 55%,#b8952f);color:#000}
+.marble{--bg:url(../img/planos-rollos.webp);--veil:rgba(8,7,5,.45)}
