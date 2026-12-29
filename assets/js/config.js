@@ -1,7 +1,7 @@
 // Enlaces editables. Mientras estén vacíos, la página muestra un aviso provisional.
 window.CLUB_CONFIG = {
   VSL_URL: "assets/video/vsl.mp4", // con música (copia H.264 720p del original)
-  VSL_PORTADA: "assets/img/video-portada.webp", // miniatura del video
+  VSL_PORTADA: "assets/img/video-portada-hugo.webp", // miniatura del video
   VSL_URL_SIN_MUSICA: "https://drive.google.com/file/d/19XD1ekGVfrA7VxktT7Ehder3FozTKhsh/preview", // se ve con index.html?v=sin-musica
   CALENDAR_ASESOR: "https://api.leadconnectorhq.com/widget/bookings/agendar-llamada-margarita",      // facturación menor de $30K al mes
   CALENDAR_ESTRATEGICO: "https://api.leadconnectorhq.com/widget/bookings/agendar-llamada-lorena", // facturación de $30K al mes o más
