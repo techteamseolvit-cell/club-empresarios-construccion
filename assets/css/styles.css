@@ -134,3 +134,9 @@ h1,h2,.price,.stats dt{letter-spacing:-.02em}
 .versus .join h3{color:var(--gold-hi)}.join li::before{content:"✓";color:var(--gold-hi)}.join .btn{display:block;text-align:center;margin-top:22px}
 .vs{justify-self:center;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#0b0a08;color:var(--gold-hi);font:800 18px var(--display)}
 .choose+.gold{border-top:4px solid var(--gold)}
+/* dos opciones: difuminado negro y gris */
+.band.choose{background:radial-gradient(ellipse 80% 70% at 50% 40%,#4a4a4c 0%,#232325 50%,#0a0a0a 100%);color:#f4efe4}
+.choose .eyebrow{color:var(--gold)}.choose h2{color:#fff}
+.versus .stay{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.22);color:#b9b6b0}.versus .stay h3{color:#cfccc6}.stay li::before{color:#e0685a}
+.versus .join{border-color:var(--gold);box-shadow:0 30px 60px -18px rgba(0,0,0,.8)}
+.vs{border:1px solid rgba(212,176,56,.6)}
