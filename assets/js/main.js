@@ -46,8 +46,10 @@ if (quiz) {
     $("back").style.visibility = index ? "visible" : "hidden";
     $("next").textContent = index === list.length - 1 ? "Elegir fecha y hora" : "Continuar";
     $("error").textContent = "";
-    modal.scrollTop = 0;
   };
+
+  // Si el inicio de la tarjeta quedó fuera de la pantalla, volver a él
+  const reveal = () => modal.getBoundingClientRect().top < 0 && modal.scrollIntoView();
 
   const problem = (field) => {
     if (field.dataset.step === "contacto") {
@@ -93,7 +95,7 @@ if (quiz) {
     result.hidden = false;
     if (route === "membresia") {
       result.innerHTML = `<h2>Tu siguiente paso es el Club</h2><p>Por ahora no vamos a agendar una llamada. Puedes empezar a construir tu empresa con la membresía desde $47 al mes.</p>
-        <a class="btn" href="membresia.html">Ver la membresía</a><button type="button" class="link" data-close style="display:block;margin:16px auto 0">Cerrar</button>`;
+        <a class="btn" href="membresia.html">Ver la membresía</a>`;
     } else {
       const url = route === "estrategico" ? CFG.CALENDAR_ESTRATEGICO : CFG.CALENDAR_ASESOR;
       result.innerHTML = url
@@ -107,9 +109,8 @@ if (quiz) {
         result.querySelector("iframe").src = booking;
         modal.classList.add("wide");
       }
-      result.insertAdjacentHTML("beforeend", `<button type="button" class="link" data-close>Cerrar</button>`);
     }
-    result.querySelector("[data-close]")?.focus();
+    reveal();
   };
 
   quiz.addEventListener("submit", (event) => {
@@ -121,16 +122,8 @@ if (quiz) {
     if (index === steps().length - 1) return finish();
     index += 1;
     show();
+    reveal();
   });
-  $("back").addEventListener("click", () => { index -= 1; show(); });
-  modal.addEventListener("click", (event) => event.target.closest("[data-close]") && modal.close());
-  document.querySelectorAll("[data-open]").forEach((button) => button.addEventListener("click", () => {
-    quiz.reset();
-    modal.classList.remove("wide");
-    quiz.hidden = false;
-    $("result").hidden = true;
-    index = 0;
-    show();
-    modal.showModal();
-  }));
+  $("back").addEventListener("click", () => { index -= 1; show(); reveal(); });
+  show();
 }
