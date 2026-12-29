@@ -99,7 +99,14 @@ if (quiz) {
       result.innerHTML = url
         ? `<h2>Elige fecha y hora</h2><iframe title="Calendario"></iframe>`
         : `<h2>Elige fecha y hora</h2><p>Vista previa: aquí aparecerá el calendario <b>${route === "estrategico" ? "estratégico" : "de asesoría"}</b>.</p>`;
-      if (url) result.querySelector("iframe").src = url;
+      if (url) {
+        // El calendario recibe los datos ya escritos para no pedirlos otra vez
+        const booking = new URL(url);
+        const fields = { first_name: "nombre", last_name: "apellido", email: "email", phone: "whatsapp" };
+        for (const [param, name] of Object.entries(fields)) booking.searchParams.set(param, quiz[name].value.trim());
+        result.querySelector("iframe").src = booking;
+        modal.classList.add("wide");
+      }
       result.insertAdjacentHTML("beforeend", `<button type="button" class="link" data-close>Cerrar</button>`);
     }
     result.querySelector("[data-close]")?.focus();
@@ -119,6 +126,7 @@ if (quiz) {
   modal.addEventListener("click", (event) => event.target.closest("[data-close]") && modal.close());
   document.querySelectorAll("[data-open]").forEach((button) => button.addEventListener("click", () => {
     quiz.reset();
+    modal.classList.remove("wide");
     quiz.hidden = false;
     $("result").hidden = true;
     index = 0;
