@@ -120,3 +120,17 @@ h1,h2,.price,.stats dt{letter-spacing:-.02em}
 #planes.band{--veil:none;background:linear-gradient(160deg,#0d1b2e 0%,#1b3556 50%,#0d1b2e 100%)}
 .extra{margin:56px 0 20px;font-size:clamp(20px,2.4vw,28px)}
 .hero.club{--veil:linear-gradient(180deg,rgba(8,7,5,.6),rgba(8,7,5,.82) 40%,#0b0a08 100%)}
+/* planes en bronce, a tono con el dorado */
+#planes.band{background:radial-gradient(ellipse 90% 60% at 50% 45%,#3b2c0e 0%,#1c1508 55%,#0b0a08 100%)}
+/* dos opciones */
+.band.choose{background:linear-gradient(115deg,#a88128,#f2d575 45%,#c29d35);color:#14110b}
+.choose .eyebrow{color:#4a3809;margin-bottom:8px}.choose h2{color:#14110b;font-size:clamp(32px,5.4vw,62px);line-height:1.05;margin-bottom:44px}
+.versus{display:grid;gap:18px;align-items:center;max-width:960px;margin:0 auto;text-align:left}
+@media(min-width:760px){.versus{grid-template-columns:1fr auto 1.15fr}}
+.versus article h3{font-size:clamp(23px,2.6vw,32px);margin-bottom:16px}
+.versus li{position:relative;padding:11px 0 11px 32px}.versus li::before{position:absolute;left:0;font-weight:800;font-size:18px}
+.versus .stay{background:rgba(255,253,248,.6);border:2px dashed rgba(20,17,11,.35);color:#4d473a}.versus .stay h3{color:#4d473a}.stay li::before{content:"✕";color:#9b2c1f}
+.versus .join{background:#0b0a08;border:2px solid #fff1b8;color:#f4efe4;padding:40px 34px;box-shadow:0 30px 60px -18px rgba(0,0,0,.6),0 0 0 8px rgba(255,255,255,.22)}
+.versus .join h3{color:var(--gold-hi)}.join li::before{content:"✓";color:var(--gold-hi)}.join .btn{display:block;text-align:center;margin-top:22px}
+.vs{justify-self:center;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#0b0a08;color:var(--gold-hi);font:800 18px var(--display)}
+.choose+.gold{border-top:4px solid var(--gold)}
