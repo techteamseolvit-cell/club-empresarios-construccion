@@ -19,7 +19,7 @@ if (video) {
     const isFile = /\.(mp4|webm)(\?|$)/i.test(url);
     const player = document.createElement(isFile ? "video" : "iframe");
     player.src = url;
-    if (isFile) { player.controls = true; player.playsInline = true; player.preload = "metadata"; }
+    if (isFile) { player.controls = true; player.playsInline = true; player.preload = "metadata"; player.poster = CFG.VSL_PORTADA || ""; }
     else { player.allow = "autoplay; fullscreen"; player.title = "Video"; }
     video.replaceChildren(player);
   }
