@@ -108,12 +108,12 @@ if (quiz) {
   });
   $("back").addEventListener("click", () => { index -= 1; show(); });
   modal.addEventListener("click", (event) => event.target.closest("[data-close]") && modal.close());
-  document.querySelector("[data-open]").addEventListener("click", () => {
+  document.querySelectorAll("[data-open]").forEach((button) => button.addEventListener("click", () => {
     quiz.reset();
     quiz.hidden = false;
     $("result").hidden = true;
     index = 0;
     show();
     modal.showModal();
-  });
+  }));
 }
