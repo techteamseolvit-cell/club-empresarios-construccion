@@ -13,8 +13,8 @@ document.querySelectorAll("[data-link]").forEach((link) => {
 // Video
 const video = document.getElementById("video");
 if (video) {
-  const short = new URLSearchParams(location.search).get("v") === "corta";
-  const url = (short && CFG.VSL_URL_CORTA) || CFG.VSL_URL;
+  const noMusic = new URLSearchParams(location.search).get("v") === "sin-musica";
+  const url = (noMusic && CFG.VSL_URL_SIN_MUSICA) || CFG.VSL_URL;
   if (url) {
     const isFile = /\.(mp4|webm)(\?|$)/i.test(url);
     const player = document.createElement(isFile ? "video" : "iframe");

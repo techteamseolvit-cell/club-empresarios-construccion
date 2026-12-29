@@ -1,7 +1,7 @@
 // Enlaces editables. Mientras estén vacíos, la página muestra un aviso provisional.
 window.CLUB_CONFIG = {
-  VSL_URL: "",            // video largo: .mp4 o enlace "embed" de YouTube / Vimeo
-  VSL_URL_CORTA: "",      // versión corta: se ve con index.html?v=corta
+  VSL_URL: "https://drive.google.com/file/d/1OslbRW0fMdjSolRkVgx6vJaDOENPA_dJ/preview", // con música
+  VSL_URL_SIN_MUSICA: "https://drive.google.com/file/d/19XD1ekGVfrA7VxktT7Ehder3FozTKhsh/preview", // se ve con index.html?v=sin-musica
   CALENDAR_ASESOR: "",      // facturación menor de $30K al mes
   CALENDAR_ESTRATEGICO: "", // facturación de $30K al mes o más
   PAGO_MENSUAL: "",       // enlace de pago $47 (Stripe o Square)
