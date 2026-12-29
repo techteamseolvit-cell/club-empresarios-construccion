@@ -68,12 +68,21 @@ if (quiz) {
   const save = (route) => {
     if (!CFG.LEAD_WEBHOOK_URL) return;
     const data = new FormData(quiz);
-    const lead = Object.fromEntries(data);
-    lead.desafios = data.getAll("desafios");
-    if (!qualifiesProfile()) { delete lead.facturacion; lead.desafios = []; }
-    lead.autoriza = quiz.autoriza.checked ? "si" : "no";
-    lead.destino = route || "registro";
-    fetch(CFG.LEAD_WEBHOOK_URL, { method: "POST", mode: "no-cors", keepalive: true, body: JSON.stringify(lead) }).catch(() => {});
+    const active = qualifiesProfile();
+    // Siempre se envían los mismos campos para poder mapearlos en el CRM
+    const lead = {
+      nombre: data.get("nombre"),
+      apellido: data.get("apellido"),
+      email: data.get("email"),
+      whatsapp: data.get("whatsapp"),
+      autoriza: quiz.autoriza.checked ? "si" : "no",
+      situacion: data.get("situacion") || "",
+      facturacion: (active && data.get("facturacion")) || "",
+      desafios: active ? data.getAll("desafios").join(" | ") : "",
+      compromiso: data.get("compromiso") || "",
+      destino: route || "registro",
+    };
+    fetch(CFG.LEAD_WEBHOOK_URL, { method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true, body: JSON.stringify(lead) }).catch(() => {});
   };
 
   const finish = () => {
