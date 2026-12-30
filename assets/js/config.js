@@ -8,6 +8,6 @@ window.CLUB_CONFIG = {
   PAGO_MENSUAL: "",       // enlace de pago $47 (Stripe o Square)
   PAGO_ANUAL: "",         // enlace de pago $497
   COMUNIDAD_URL: "",      // grupo privado de Facebook
-  WHATSAPP_ACCESO: "",    // WhatsApp de Margarita con código de país, para pedir acceso a la comunidad
+  WHATSAPP_ACCESO: "+5215623221142", // WhatsApp con código de país para pedir acceso a la comunidad
   LEAD_WEBHOOK_URL: "https://services.leadconnectorhq.com/hooks/4o5wwWKbFhOEOaerWTE6/webhook-trigger/6971a554-cc31-4a60-94e3-235f2ba6152c"    // webhook del CRM para guardar los registros
 };
