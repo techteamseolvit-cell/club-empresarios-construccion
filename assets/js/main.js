@@ -95,7 +95,7 @@ if (quiz) {
     result.hidden = false;
     if (route === "membresia") {
       result.innerHTML = `<h2>Tu siguiente paso es el Club</h2><p>Por ahora no vamos a agendar una llamada. Puedes empezar a construir tu empresa con la membresía desde $47 al mes.</p>
-        <a class="btn" href="membresia.html">Ver la membresía</a>`;
+        <a class="btn" href="${CFG.MEMBRESIA_URL || "membresia.html"}">Ver la membresía</a>`;
     } else {
       const url = route === "estrategico" ? CFG.CALENDAR_ESTRATEGICO : CFG.CALENDAR_ASESOR;
       result.innerHTML = url
